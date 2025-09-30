@@ -1,56 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:meenakshitrading/shared/utility/utils.dart';
 
 import '../theme/app_colors.dart';
 import '../widgets/ripple_widget.dart';
 
 class BottomModalSheet {
-  static Future customDraggable(
-    BuildContext context,
-    Widget Function(ScrollController, WidgetRef ref) child,
-  ) async {
-    return await showModalBottomSheet(
-      context: context,
-      isScrollControlled: true,
-      backgroundColor: Colors.transparent,
-      builder: (context) {
-        return Consumer(
-          builder: (_, WidgetRef ref, __) {
-            return DraggableScrollableSheet(
-              expand: false,
-              maxChildSize: 0.95,
-              builder: (context, scrollController) {
-                return Container(
-                  decoration: BoxDecoration(
-                    color: Theme.of(context).scaffoldBackgroundColor,
-                    borderRadius: const BorderRadius.vertical(
-                      top: Radius.circular(24.0),
-                    ),
-                  ),
-                  child: Column(
-                    children: [
-                      8.hGap(),
-                      Container(
-                        width: 50,
-                        height: 4,
-                        decoration: BoxDecoration(
-                          color: AppColors.grey300,
-                          borderRadius: BorderRadius.circular(20),
-                        ),
-                      ),
-                      Expanded(child: child(scrollController, ref)),
-                    ],
-                  ),
-                );
-              },
-            );
-          },
-        );
-      },
-    );
-  }
-
   static Future<void> customChild(
     context,
     child, {
